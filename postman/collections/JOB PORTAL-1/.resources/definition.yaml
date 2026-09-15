@@ -1,0 +1,12 @@
+$kind: collection
+name: JOB PORTAL
+variables:
+  - key: accessToken
+    secret: true
+    disabled: false
+  - key: localhost
+    value: ""
+    disabled: false
+  - key: userToken
+    value: ""
+    disabled: false
