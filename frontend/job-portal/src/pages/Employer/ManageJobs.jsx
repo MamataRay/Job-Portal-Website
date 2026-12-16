@@ -8,7 +8,6 @@ import {
   ChevronDown,
   Users,
 } from "lucide-react";
-import axios from "axios";
 import { API_PATHS } from "../../utils/apiPaths";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
@@ -97,7 +96,7 @@ const ManageJobs = () => {
   //Toogle the status of a job
   const handleStatusChange = async (jobId) => {
     try {
-      const response = await axiosInstance.put(
+      await axiosInstance.put(
         API_PATHS.JOBS.TOGGLE_CLOSE(jobId)
       );
       getPostedJobs(true);
@@ -307,6 +306,7 @@ const ManageJobs = () => {
                       ))
                       : paginatedJobs.map((job) => (
                         <tr
+                          key={job.id}
                           className="hover:bg-blue-50/30 transition-all duration-200 border-b border-gray-100/60"
                         >
                           <td className="px-6 py-5 whitespace-nowrap min-w-[200px] sm:min-w-0">
@@ -319,9 +319,9 @@ const ManageJobs = () => {
                               </div>
                             </div>
                           </td>
-                          <td className="px-6 py05 whitespace-nowrap min-w-[120px] sm:min-w-0">
+                          <td className="px-6 py-5 whitespace-nowrap min-w-[120px] sm:min-w-0">
                             <span
-                              className={`inline-flex px-3 py-1.5 text-xs font-semibold rounded-full ${job.status === "active"
+                              className={`inline-flex px-3 py-1.5 text-xs font-semibold rounded-full ${job.status === "Active"
                                   ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
                                   : "bg-gray-100 text-gray-700 border border-gray-200"
                                 }`}
@@ -442,7 +442,7 @@ const ManageJobs = () => {
                 (page) => (
                   <button
                     key={page}
-                    onClick={() => setCurrentPage(Page)}
+                    onClick={() => setCurrentPage(page)}
                     className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
                       currentPage === page
                       ? "z-10 bg-blue-50 text-lime-600"

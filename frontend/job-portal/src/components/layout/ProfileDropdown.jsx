@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const ProfileDropdown = ({
     isOpen,
@@ -10,6 +11,7 @@ const ProfileDropdown = ({
     onLogout,
 }) => {
     const navigate = useNavigate();
+    const { user } = useAuth();
 
     return (
         <div className="relative">
@@ -26,7 +28,7 @@ const ProfileDropdown = ({
                 ) : (
                     <div className="h-8 w-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
                         <span className="text-white font-semibold text-sm">
-                            {companyName.charAt(0).toUpperCase()}
+                            {companyName?.charAt(0)?.toUpperCase()}
                         </span>
                     </div>
                 )}
@@ -46,7 +48,7 @@ const ProfileDropdown = ({
                     </div>
 
                         <a
-                            onClick={() => navigate(userRole ==='jobseeker' ? '/profile' :'/company-profile')}
+                            onClick={() => navigate(user?.role === 'jobseeker' ? '/profile' : '/company-profile')}
                             className="block text-sm px-4 py-2  text-gray-700  hover:bg-gray-50 transition-colors"
                         >
                             View  Profile

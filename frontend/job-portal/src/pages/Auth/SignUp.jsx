@@ -17,7 +17,7 @@ import { validateAvatar, validateEmail, validatePassword } from '../../utils/hel
 import { useAuth } from '../../context/AuthContext';
 import axiosInstance from '../../utils/axiosInstance';
 import { API_PATHS } from '../../utils/apiPaths'; 
-import uploadImage from '../../utils/uploadImage';
+import uploadImage from '../../utils/uploadimage';
 const SignUp = () => {
   const {login} = useAuth();
   const [formData, setFormData] = useState({
@@ -56,9 +56,9 @@ const SignUp = () => {
     const handleRoleChange = (role)  => {
       setFormData((prev) => ({...prev, role}));
       if(formState.errors.role){
-        setFormData((prev)=>({
+        setFormState((prev)=>({
           ...prev,
-          errors:{...prev,errors,role: ""},
+          errors:{...prev.errors, role: ""},
         }));
       }
     };
