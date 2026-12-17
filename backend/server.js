@@ -18,14 +18,21 @@ const app = express();
 //Middleware to handle CORS
 app.use(
     cors({
-        origin: "*",
+        origin: process.env.CLIENT_URL || "*",
         methods: ["GET" , "POST", "PUT", "DELETE"],
         allowedHeaders: ["Content-Type", "Authorization"],
     })
 );
 
-//connect Database
-connectDB();
+//Ensure DB connection per request (serverless-safe)
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        next(err);
+    }
+});
 
 //Middleware
 app.use(express.json());
@@ -48,16 +55,15 @@ app.use("/api/save-jobs",savedJobsRoutes);
 app.use("/api/analytics",analyticsRoutes);
 
 
-//Serve uploads folder
-app.use("/uploads",express.static(path.join(__dirname,"uploads")));
+//Serve uploads folder (local dev; on Vercel use cloud storage/data URLs)
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.get("/", (req, res) => {
-    res.status(200).json({
-        status: "ok",
-    })
-})
+    res.status(200).json({ status: "ok" });
+});
 
-
-
-// Start Server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (require.main === module) {
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+module.exports = app;
