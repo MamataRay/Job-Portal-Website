@@ -131,22 +131,15 @@ const JobPostingPreview = ({formData,setIsPreview}) => {
                                             Compensation
                                         </h3>
                                         <div className="text-sm md:text-lg font-bold text-gray-900">
-                                            {
-                                                currencies.find(
-                                                    (c) => c.value === formData.currency
-                                                )?.label
-                                            }
-                                            {formData.salaryMin.toLocaleString()} -{" "}
-                                            {
-                                                currencies.find(
-                                                    (c) =>c.value === formData.currency
-                                                )?.label
-                                            }
-                                            {formData.salaryMax.toLocaleString()}
-                                            <span className="text-sm md:text-lg text-gray-600 font-normal ml-1">
-                                                per year
-                                            </span>
-                                        </div>
+  {formData.salaryMin || formData.salaryMax ? (
+    <>
+      ${(Number(formData.salaryMin) || 0).toLocaleString()} - ${(Number(formData.salaryMax) || 0).toLocaleString()}
+      <span className="text-sm md:text-lg text-gray-600 font-normal ml-1">per year</span>
+    </>
+  ) : (
+    <span className="text-gray-500 font-normal">Not specified</span>
+  )}
+</div>
                                     </div>
                                 </div>
                                 <div className="hidden md:flex items-center space-x-2 text-sm text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">

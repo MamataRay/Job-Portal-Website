@@ -211,12 +211,11 @@ const JobPostingForm = () => {
               </div>
               <div className='flex items-center space-x-2'>
                 <button
-                onClick={() =>setIsPreview(true)}
-                disabled={!isFormValid()}
-                className='group flex items-center space-x-2 px-6 py-3 text-sm font-medium text-gray-600 hover:text-white bg-white/50 hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-600 border border-gray-200 hover:border-transparent rounded-xl transition-all duration-300 shadow-lg shadow-gray-100 hover:shadow-xl transform hover:-translate-y-0.5'>
-                  <Eye className='h-4 w-4 transition-transform group-hover:-translate-x-1'/>
-                  <span>Preview</span>
-                </button>
+  onClick={() => setIsPreview(true)}
+  className='group flex items-center space-x-2 px-6 py-3 text-sm font-medium text-gray-600 hover:text-white bg-white/50 hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-600 border border-gray-200 hover:border-transparent rounded-xl transition-all duration-300 shadow-lg shadow-gray-100 hover:shadow-xl transform hover:-translate-y-0.5'>
+  <Eye className='h-4 w-4 transition-transform group-hover:-translate-x-1'/>
+  <span>Preview</span>
+</button>
               </div>
             </div>
 

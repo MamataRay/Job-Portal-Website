@@ -9,9 +9,13 @@ const ProfileDropdown = ({
     companyName,
     email,
     onLogout,
+    userRole
 }) => {
     const navigate = useNavigate();
     const { user } = useAuth();
+    const role = userRole || user?.role;
+    const roleLabel = role === "employer" ? "Employer" : "JobSeeker";
+
 
     return (
         <div className="relative">
@@ -35,7 +39,7 @@ const ProfileDropdown = ({
 
                 <div className="hidden sm:block text-left">
                     <p className="text-sm font-medium text-gray-900">{companyName}</p>
-                    <p className="text-xs text-gray-500">Employer</p>
+                    <p className="text-xs text-gray-500">{roleLabel}</p>
                 </div>
                 <ChevronDown className="h-4 w-4 text-gray-400" />
             </button>
