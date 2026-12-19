@@ -55,8 +55,10 @@ app.use("/api/save-jobs",savedJobsRoutes);
 app.use("/api/analytics",analyticsRoutes);
 
 
-//Serve uploads folder (local dev; on Vercel use cloud storage/data URLs)
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// Vercel instances are ephemeral; uploads there are returned as data URLs.
+if (!process.env.VERCEL) {
+    app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+}
 app.get("/", (req, res) => {
     res.status(200).json({ status: "ok" });
 });
