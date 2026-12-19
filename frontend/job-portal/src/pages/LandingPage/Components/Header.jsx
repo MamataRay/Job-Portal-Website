@@ -27,18 +27,18 @@ const Header = () => {
                 <nav className='hidden md:flex items-center space-x-8'>
                     <a
                         onClick={() => navigate("/find-jobs")}
-                        className='text-gray-600 hover:text-gray-900 transition-colors font-medium'>
+                        className='text-gray-600 hover:text-gray-900 transition-colors font-medium cursor-pointer'>
                         Find Jobs 
                     </a>
                     <a
                         onClick={() => {
                             navigate(
-                                isAuthenticated && user?.role == "employer"
+                                isAuthenticated && user?.role === "employer"
                                     ? "/employer-dashboard"
-                                    : ""
+                                    : "/login"
                             );
                         }}
-                        className='text-gray-600 hover:text-gray-900 transition-colors font-medium'>
+                        className='text-gray-600 hover:text-gray-900 transition-colors font-medium cursor-pointer'>
                         For Employers
                     </a>
                 </nav>
